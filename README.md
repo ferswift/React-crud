@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+# 📝 Task Manager (CRUD)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto de gerenciamento de tarefas desenvolvido em **React + TypeScript**, com um **CRUD completo** (Create, Read, Update, Delete) consumindo uma API fake com **json-server**.
 
-Currently, two official plugins are available:
+O foco do projeto é praticar:
+- Arquitetura frontend (services, hooks e components)
+- Consumo de API REST
+- Gerenciamento de estado com React Hooks
+- Boas práticas de código e organização
+- Estilização com Tailwind CSS
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- ✅ Listar tarefas (GET)
+- ➕ Criar nova tarefa (POST)
+- ✏️ Editar tarefa existente (PATCH)
+- 🗑️ Deletar tarefa (DELETE)
+- ⏳ Estados de loading
+- ❌ Tratamento de erros
+- 🎨 Interface estilizada com Tailwind CSS
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧠 Aprendizados principais
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Durante o desenvolvimento deste projeto, foram abordados conceitos importantes como:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Separação de responsabilidades (Service → Hook → Component)
+- Diferença entre **PUT** e **PATCH**
+- Persistência de dados com `json-server`
+- Importância da consistência de tipos (number vs string)
+- Sincronização entre estado local e backend
+- Boas práticas para CRUDs no frontend
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Tecnologias utilizadas
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **React**
+- **TypeScript**
+- **Vite**
+- **Tailwind CSS**
+- **json-server**
+- **Fetch API**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 📂 Estrutura do projeto
