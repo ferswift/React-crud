@@ -48,3 +48,13 @@ Durante o desenvolvimento deste projeto, foram abordados conceitos importantes c
 ---
 
 ## 📂 Estrutura do projeto
+src/
+├─ components/
+│ └─ Tasks.tsx
+├─ hooks/
+│ └─ useTasks.ts
+├─ services/
+│ └─ tasksService.ts
+├─ types/
+│ └─ Task.ts
+└─ App.tsx
