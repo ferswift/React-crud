@@ -11,5 +11,11 @@
       "completed": false
     }
   ],
-  "users": []
+  "users": [
+    {
+      "id": "u1",
+      "name": "Alice",
+      "email": "alice@example.com"
+    }
+  ]
 }

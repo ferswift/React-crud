@@ -32,3 +32,26 @@ export async function createTask(title: string): Promise<Task> {
 
   return response.json();
 }
+
+// PUT
+export async function updateTaskService(
+  id: string,
+  title: string,
+): Promise<Task> {
+  const response = await fetch(`${BASE_URL}/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      title: title,
+      completed: false,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Erro ao atualizar tarefa.");
+  }
+
+  return response.json();
+}
