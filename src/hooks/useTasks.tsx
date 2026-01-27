@@ -4,6 +4,7 @@ import {
   getTasks,
   createTask,
   updateTaskService,
+  deleteTaskService,
 } from "../services/tasksService";
 
 export const useTasks = () => {
@@ -47,19 +48,16 @@ export const useTasks = () => {
   };
 
   // PUT (atualiza no backend) - Implementar conforme necessário
-  const updateTask = async (id: string, title: string) => {
+  const updateTask = async (id: number, title: string) => {
     if (!title.trim()) return;
 
     try {
       setLoading(true);
-
       const updatedTask = await updateTaskService(id, title);
 
-      setTasks((prevTasks) =>
-        prevTasks.map((task) => (task.id === Number(id) ? updatedTask : task)),
+      setTasks((prev) =>
+        prev.map((task) => (task.id === id ? updatedTask : task)),
       );
-
-      console.log("PUT retornou:", updatedTask);
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -67,5 +65,18 @@ export const useTasks = () => {
     }
   };
 
-  return { tasks, loading, error, addTask, updateTask };
+  // DELETE (remove do backend) - Implementar conforme necessário
+  const deleteTask = async (id: number) => {
+    try {
+      setLoading(true);
+      await deleteTaskService(id);
+
+      setTasks((prev) => prev.filter((task) => task.id !== id));
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  };
+  return { tasks, loading, error, addTask, updateTask, deleteTask };
 };
